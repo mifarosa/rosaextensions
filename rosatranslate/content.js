@@ -8,6 +8,8 @@
   });
 
   const WORD_CHAR = /[\p{L}\p{M}\p{N}'’-]/u;
+  // Longer "words" are hashes, tokens or glued-together text, not something to translate.
+  const MAX_WORD = 40;
 
   // ---- Tooltip (shadow DOM keeps page CSS from leaking in) ----
   let host, box, srcEl, textEl;
@@ -85,7 +87,7 @@
     while (a > 0 && WORD_CHAR.test(s[a - 1])) a--;
     while (b < s.length && WORD_CHAR.test(s[b])) b++;
     const word = s.slice(a, b).replace(/^[-'’]+|[-'’]+$/g, "");
-    if (!word || !/\p{L}/u.test(word)) return null;
+    if (!word || word.length > MAX_WORD || !/\p{L}/u.test(word)) return null;
     const range = document.createRange();
     range.setStart(c.node, a);
     range.setEnd(c.node, b);
@@ -111,6 +113,12 @@
       timer = setTimeout(() => {
         const t = targetAt(e.clientX, e.clientY);
         if (!t) return;
+        // After the extension is updated or reloaded, this old copy of the script stays in open
+        // tabs but can no longer reach the background; go quiet instead of throwing on every hover.
+        if (!chrome.runtime?.id) {
+          settings.enabled = false;
+          return;
+        }
         const key = t.text;
         currentKey = key;
         lastRect = t.rect;

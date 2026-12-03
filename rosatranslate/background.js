@@ -1,6 +1,8 @@
 // Service worker: performs translation requests (avoids page CORS/CSP limits).
 const cache = new Map();
 const MAX_CACHE = 500;
+const MAX_TEXT = 500;
+const TIMEOUT_MS = 8000;
 
 async function translate(text, target) {
   const key = target + "\n" + text;
@@ -10,7 +12,8 @@ async function translate(text, target) {
     "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t" +
     "&tl=" + encodeURIComponent(target) +
     "&q=" + encodeURIComponent(text);
-  const res = await fetch(url);
+  // A hung request would leave the tooltip waiting forever; give up after a few seconds.
+  const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error("HTTP " + res.status);
   const data = await res.json();
 
@@ -25,8 +28,14 @@ async function translate(text, target) {
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type !== "translate") return false;
-  translate(msg.text, msg.target)
+  if (typeof msg.text !== "string" || typeof msg.target !== "string" || !msg.text.trim()) {
+    sendResponse({ ok: false, error: "bad request" });
+    return false;
+  }
+  translate(msg.text.slice(0, MAX_TEXT), msg.target)
     .then((r) => sendResponse({ ok: true, ...r }))
-    .catch((e) => sendResponse({ ok: false, error: String(e.message || e) }));
+    .catch((e) =>
+      sendResponse({ ok: false, error: e?.name === "TimeoutError" ? "timed out" : String(e?.message || e) })
+    );
   return true; // keep the channel open for the async response
 });

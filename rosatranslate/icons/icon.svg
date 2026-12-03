@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff6b9a"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- back bubble with Latin A -->
+  <path d="M20 22h54a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H48l-14 12v-12h-14a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#fff"/>
+  <text x="47" y="62" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#c2185b">A</text>
+  <!-- front bubble with CJK glyph -->
+  <path d="M60 58h46a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8h-10v12l-14-12H60a8 8 0 0 1-8-8V66a8 8 0 0 1 8-8z" fill="#ffd1e1" stroke="#c2185b" stroke-width="3"/>
+  <text x="83" y="95" text-anchor="middle" font-family="Noto Sans CJK JP,sans-serif" font-weight="700" font-size="32" fill="#c2185b">文</text>
+</svg>

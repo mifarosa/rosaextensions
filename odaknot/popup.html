@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OdakNot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="icons/icon48.png" alt="" width="32" height="32">
+    <div class="brand">
+      <h1>OdakNot</h1>
+      <p id="site" class="site">Siteye özel yapışkan not &amp; odak perdesi</p>
+    </div>
+    <button id="btnTab" class="icon-btn" type="button" title="Bu paneli sekmede aç" aria-label="Bu paneli sekmede aç">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </button>
+  </header>
+
+  <section class="quick" aria-label="Hızlı işlemler">
+    <button id="btnFocus" class="tile" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="8.2" opacity=".45"/></svg>
+      <span class="tile-label">Odak Perdesini Aç/Kapat</span>
+      <span id="focusPill" class="pill" hidden></span>
+      <kbd>Alt+F</kbd>
+    </button>
+    <button id="btnNote" class="tile" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10l-5 5H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM15 20v-4a1 1 0 0 1 1-1h5M8 9h8M8 13h4"/></svg>
+      <span class="tile-label">Bu Sayfaya Not Ekle</span>
+      <span id="notePill" class="pill" hidden></span>
+      <kbd>Alt+N</kbd>
+    </button>
+  </section>
+
+  <p id="msg" class="msg" role="status" hidden></p>
+
+  <section class="notes" aria-labelledby="notesTitle">
+    <div class="notes-head">
+      <h2 id="notesTitle">Tüm Notlarım <span id="count" class="count"></span></h2>
+      <input id="search" type="search" placeholder="Ara…" aria-label="Notlarda ara" autocomplete="off">
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+
+  <footer class="foot">
+    <button id="btnExport" class="btn" type="button">JSON Dışa Aktar</button>
+    <button id="btnImport" class="btn" type="button">JSON İçe Aktar</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
